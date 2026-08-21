@@ -1,0 +1,38 @@
+<header class="site-header">
+    <div class="container nav-wrapper">
+        <a class="brand" href="#inicio" aria-label="Ir al inicio">🌱 EcoTec</a>
+        
+        <nav aria-label="Navegación principal">
+            <a href="#inicio">Inicio</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+        
+        <button id="theme-toggle" class="theme-button" type="button">
+            <span> Oscuro</span>
+        </button>
+    </div>
+</header>
+
+<script is:inline>
+    const root = document.documentElement;
+    const button = document.querySelector('#theme-toggle');
+    const icon = button.querySelector('span');
+    const savedTheme = localStorage.getItem('theme');
+
+    if (savedTheme === 'dark') root.dataset.theme = 'dark';
+
+    const updateIcon = () => {
+        if (icon) icon.textContent = root.dataset.theme === 'dark' ? ' Claro' : ' Oscuro';
+    };
+
+    button?.addEventListener('click', () => {
+        const dark = root.dataset.theme === 'dark';
+        root.dataset.theme = dark ? 'light' : 'dark';
+        localStorage.setItem('theme', root.dataset.theme);
+        updateIcon();
+    });
+
+    updateIcon();
+</script>

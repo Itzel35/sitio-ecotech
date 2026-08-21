@@ -1,17 +1,101 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import Footer from '../components/Footer.astro';
 
+const servicios = [
+    {
+        icon: '♻️',
+        titulo: 'Consultoría Ambiental',
+        descripcion: 'Ayudamos a empresas a reducir su huella de carbono con estrategias personalizadas y medibles.'
+    },
+    {
+        icon: '💡',
+        titulo: 'Energías Renovables',
+        descripcion: 'Instalación y mantenimiento de paneles solares y sistemas de energía limpia para hogares y negocios.'
+    },
+    {
+        icon: '📊',
+        titulo: 'Análisis de Datos Sostenibles',
+        descripcion: 'Transformamos tus datos en información valiosa para tomar decisiones responsables con el planeta.'
+    },
+    {
+        icon: '🌿',
+        titulo: 'Educación Ambiental',
+        descripcion: 'Talleres y capacitaciones para equipos que quieren ser agentes de cambio en su organización.'
+    }
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title=" Soluciones EcoTec | Tecnología Sostenible" description="Soluciones tecnológicas responsables con el medio ambiente.">
+    <Header />
+    <main>
+        <Hero 
+            title="Innovación que cuida el planeta" 
+            subtitle="Tecnología y sostenibilidad unidas para construir un futuro más verde y responsable." 
+        />
+        
+        <section id="servicios" class="section services">
+            <div class="container">
+                <p class="eyebrow">NUESTROS SERVICIOS</p>
+                <h2>Soluciones sostenibles para empresas conscientes</h2>
+                <p class="section-intro">
+                    Combinamos tecnología de vanguardia con prácticas responsables para crear un impacto positivo en el medio ambiente.
+                </p>
+
+                <div class="cards-grid">
+                    {servicios.map((servicio) => (
+                        <ServiceCard 
+                            icon={servicio.icon} 
+                            title={servicio.titulo} 
+                            description={servicio.descripcion} 
+                        />
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN NOSOTROS -->
+        <section id="nosotros" class="section">
+            <div class="container">
+                <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                    <p class="eyebrow">SOBRE NOSOTROS</p>
+                    <h2>Un equipo comprometido con el cambio</h2>
+                    <p style="color: var(--muted); font-size: 1.1rem; line-height: 1.8; margin-top: 1.5rem;">
+                        Somos un grupo de ingenieros, diseñadores y ambientalistas que creemos que la tecnología puede ser 
+                        parte de la solución al cambio climático. Desde 2023, ayudamos a organizaciones a adoptar prácticas 
+                        sostenibles sin sacrificar innovación ni eficiencia.
+                    </p>
+                    <div style="display: flex; justify-content: center; gap: 2rem; margin-top: 2.5rem; flex-wrap: wrap;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary);">50+</div>
+                            <div style="color: var(--muted);">Proyectos realizados</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary);">30</div>
+                            <div style="color: var(--muted);">Empresas colaboradoras</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary);">85%</div>
+                            <div style="color: var(--muted);">Reducción de huella de carbono</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN CTA -->
+        <section class="section cta">
+            <div class="container cta-box">
+                <div>
+                    <p class="eyebrow">¿LISTO PARA ACTUAR?</p>
+                    <h2>Hablemos sobre tu proyecto sostenible</h2>
+                </div>
+                <a class="button primary" href="mailto:hola@solucionesecotec.com">📧 Contáctanos</a>
+            </div>
+        </section>
+    </main>
+    <Footer />
+</Layout>

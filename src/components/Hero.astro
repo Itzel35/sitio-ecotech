@@ -1,0 +1,26 @@
+---
+interface Props {
+    title: string;
+    subtitle: string;
+}
+
+const { title, subtitle } = Astro.props;
+---
+
+<section id="inicio" class="hero">
+    <div class="container hero-grid">
+        <div>
+            <p class="eyebrow">TECNOLOGÍA PARA EL CAMBIO</p>
+            <h1>{title}</h1>
+            <p class="hero-text">{subtitle}</p>
+            <div class="hero-actions">
+                <a class="button primary" href="#servicios">Ver servicios</a>
+                <a class="button secondary" href="#contacto">Solicitar información</a>
+            </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+            <span>🌍</span>
+        </div>
+    </div>
+</section>
